@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Matrix Admin</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="~/admin/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/admin/css/bootstrap-responsive.min.css" />
+    <link rel="stylesheet" href="~/admin/css/fullcalendar.css" />
+    <link rel="stylesheet" href="~/admin/css/matrix-style.css" />
+    <link rel="stylesheet" href="~/admin/css/matrix-media.css" />
+    <link href="~/admin/font-awesome/css/font-awesome.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/admin/css/jquery.gritter.css" />
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,700,800' rel='stylesheet' type='text/css'>
+</head>
+<body>
+
+    <div id="header">
+        <h1><a href="#">Matrix Admin</a></h1>
+    </div>
+    <div id="user-nav" class="navbar navbar-inverse">
+        <ul class="nav">
+            <li class="dropdown" id="profile-messages">
+                <a title="" href="#" data-toggle="dropdown" data-target="#profile-messages" class="dropdown-toggle">
+                    <i class="icon icon-user"></i>  <span class="text">Welcome User</span><b class="caret"></b>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="#"><i class="icon-user"></i> My Profile</a></li>
+                    <li class="divider"></li>
+                    <li><a href="#"><i class="icon-check"></i> My Tasks</a></li>
+                    <li class="divider"></li>
+                    <li><a href="#"><i class="icon-key"></i> Log Out</a></li>
+                </ul>
+            </li>
+            <li class=""><a title="" href="#"><i class="icon icon-cog"></i> <span class="text">Settings</span></a></li>
+            <li class=""><a title="" href="#"><i class="icon icon-share-alt"></i> <span class="text">Logout</span></a></li>
+        </ul>
+    </div>
+
+    <div id="sidebar">
+        <a href="#" class="visible-phone"><i class="icon icon-home"></i> Dashboard</a>
+        <ul>
+            <li class="active"><a href="#"><i class="icon icon-home"></i> <span>Dashboard</span></a> </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Team" asp-action="Index">
+                    <i class="icon icon-group"></i> <span>Team Members</span>
+                </a>
+            </li>
+
+            <li class="submenu">
+                <a href="#"><i class="icon icon-file"></i> <span>Addons</span> <span class="label label-important">5</span></a>
+                <ul>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Calendar</a></li>
+                    <li><a href="#">Chat option</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div id="content">
+        <div id="content-header">
+            <div id="breadcrumb">
+                <a href="#" title="Go to Home" class="tip-bottom"><i class="icon-home"></i> Home</a>
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            @RenderBody()
+        </div>
+    </div>
+
+    <div class="row-fluid">
+        <div id="footer" class="span12"> 2026 &copy; Matrix Admin. </div>
+    </div>
+
+    <script src="~/admin/js/excanvas.min.js"></script>
+    <script src="~/admin/js/jquery.min.js"></script>
+    <script src="~/admin/js/jquery.ui.custom.js"></script>
+    <script src="~/admin/js/bootstrap.min.js"></script>
+    <script src="~/admin/js/jquery.flot.min.js"></script>
+    <script src="~/admin/js/jquery.flot.resize.min.js"></script>
+    <script src="~/admin/js/jquery.peity.min.js"></script>
+    <script src="~/admin/js/fullcalendar.min.js"></script>
+    <script src="~/admin/js/matrix.js"></script>
+    <script src="~/admin/js/matrix.dashboard.js"></script>
+    <script src="~/admin/js/jquery.gritter.min.js"></script>
+    <script src="~/admin/js/matrix.interface.js"></script>
+    <script src="~/admin/js/matrix.chat.js"></script>
+    <script src="~/admin/js/jquery.validate.js"></script>
+    <script src="~/admin/js/matrix.form_validation.js"></script>
+    <script src="~/admin/js/jquery.wizard.js"></script>
+    <script src="~/admin/js/jquery.uniform.js"></script>
+    <script src="~/admin/js/select2.min.js"></script>
+    <script src="~/admin/js/matrix.popover.js"></script>
+    <script src="~/admin/js/jquery.dataTables.min.js"></script>
+    <script src="~/admin/js/matrix.tables.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

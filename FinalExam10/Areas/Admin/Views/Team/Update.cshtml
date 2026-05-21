@@ -1,0 +1,72 @@
+﻿@model Team
+
+@{
+    ViewData["Title"] = "Update Team Member";
+    Layout = "_AdminLayout";
+}
+
+<div class="widget-box">
+    <div class="widget-title">
+        <span class="icon"> <i class="icon-align-justify"></i> </span>
+        <h5>Update Team Member</h5>
+    </div>
+    <div class="widget-content nopadding">
+       
+        <form asp-action="Update" method="post" enctype="multipart/form-data" class="form-horizontal">
+            
+          
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ImageUrl" />
+
+            <div class="control-group">
+                <label class="control-label">Full Name :</label>
+                <div class="controls">
+                    <input asp-for="FullName" type="text" class="span11" placeholder="Enter full name" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Role :</label>
+                <div class="controls">
+                    <input asp-for="Role" type="text" class="span11" placeholder="Enter role (ex: Developer)" />
+                    <span asp-validation-for="Role" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Description :</label>
+                <div class="controls">
+                    <textarea asp-for="Description" class="span11" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Current Image :</label>
+                <div class="controls">
+                  
+                    <img src="~/assets/img/@Model.ImageUrl" width="100" style="border-radius:5px; margin-bottom:10px;" />
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Change Photo :</label>
+                <div class="controls">
+                    <input asp-for="ImageFile" type="file" class="span11" />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a asp-action="Index" class="btn btn-primary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+  
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

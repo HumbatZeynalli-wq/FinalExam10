@@ -1,0 +1,31 @@
+﻿@using FinalExam10.Models
+@model IEnumerable<Team>
+<div class="p-4">
+    <a asp-action="Create" class="btn btn-primary mb-3">Yeni Üzv Əlavə Et</a>
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Şəkil</th>
+                <th>Ad Soyad</th>
+                <th>Vəzifə</th>
+                <th>Əməliyyatlar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="~/assets/images/@item.ImageUrl" width="60" height="60" style="object-fit:cover" />
+                    </td>
+                    <td>@item.FullName</td>
+                    <td>@item.Role</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Detallar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('Silmək istəyirsən?')">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
